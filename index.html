@@ -6,24 +6,82 @@
 <meta name="robots" content="noindex">
 <title>Fryderyk – pomocnik: instalacja</title>
 <style>
-  body { font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d2430; background: #f6f8fb; margin: 0; }
-  main { max-width: 640px; margin: 48px auto; background: #fff; border-radius: 12px; padding: 32px 36px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
-  h1 { font-size: 24px; margin: 0 0 8px; }
-  ol { padding-left: 22px; } li { margin: 14px 0; }
-  .zakladka { display: inline-block; background: #2457c5; color: #fff; text-decoration: none; font-weight: 650;
-    padding: 10px 18px; border-radius: 8px; cursor: grab; box-shadow: 0 2px 0 #183d8c; }
-  .uwaga { color: #5b6677; font-size: 15px; border-top: 1px solid #e3e7ee; margin-top: 24px; padding-top: 14px; }
-  kbd { background: #eef2f8; border-radius: 4px; padding: 1px 6px; font-size: 14px; }
+  :root { --niebieski: #2457c5; --zielony: #1f8a4c; --tekst: #1d2430; --szary: #5b6677; }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tekst); background: #eef2f7; margin: 0; }
+  main { max-width: 760px; margin: 32px auto 48px; padding: 0 20px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .lead { color: var(--szary); margin: 0 0 24px; }
+
+  /* makieta przeglądarki */
+  .przegladarka { background: #fff; border-radius: 12px; box-shadow: 0 10px 40px rgba(20,30,50,.12); overflow: hidden; }
+  .pasek-adresu { background: #dfe3ea; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+  .kropki span { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; background: #f26b5b; }
+  .kropki span:nth-child(2) { background: #f6be4f; } .kropki span:nth-child(3) { background: #5ac05a; }
+  .adres { flex: 1; background: #fff; border-radius: 999px; padding: 5px 14px; font-size: 13px; color: var(--szary); }
+  .zakladki { background: #f1f3f6; border-bottom: 1px solid #dfe3ea; padding: 6px 12px; display: flex; justify-content: center; gap: 6px; align-items: center; font-size: 13px; min-height: 42px; }
+  .zakl { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; color: #3b4a60; white-space: nowrap; }
+  .zakl svg { flex: none; }
+  .cel { border: 2px dashed var(--zielony); background: #e9f6ee; color: var(--zielony); font-weight: 650; animation: puls 2.4s ease-in-out infinite; }
+  @keyframes puls { 0%, 100% { box-shadow: 0 0 0 0 rgba(31,138,76,.35); } 50% { box-shadow: 0 0 0 6px rgba(31,138,76,0); } }
+
+  .scena { position: relative; height: 230px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 34px; }
+  .strzalka { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); }
+  .przycisk.duch { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); opacity: 0; pointer-events: none; animation: lot 2.4s ease-in-out infinite; }
+  @keyframes lot {
+    0% { transform: translate(-50%, 0) scale(1); opacity: 0; }
+    15% { opacity: .85; }
+    80% { transform: translate(-50%, -168px) scale(.75); opacity: .85; }
+    100% { transform: translate(-50%, -168px) scale(.75); opacity: 0; }
+  }
+  .przycisk { display: inline-flex; align-items: center; gap: 10px; background: var(--niebieski); color: #fff; text-decoration: none;
+    font-weight: 700; font-size: 18px; padding: 14px 22px 14px 14px; border-radius: 12px; cursor: grab; box-shadow: 0 4px 0 #183d8c, 0 10px 24px rgba(36,87,197,.3);
+    user-select: none; position: relative; z-index: 1; }
+  .przycisk:active { cursor: grabbing; }
+  .uchwyt { display: grid; grid-template-columns: repeat(2, 4px); gap: 3px; padding: 4px 6px; border-right: 1px solid rgba(255,255,255,.35); }
+  .uchwyt i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.8); }
+  .podpis { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; color: var(--szary); font-size: 14px; }
+
+  ol { padding-left: 0; list-style: none; counter-reset: k; margin: 28px 0 0; }
+  ol li { counter-increment: k; position: relative; padding: 0 0 18px 48px; }
+  ol li::before { content: counter(k); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--niebieski); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  kbd { background: #fff; border: 1px solid #c9d1dd; border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; font-size: 14px; font-family: inherit; }
+  .uwaga { color: var(--szary); font-size: 15px; border-top: 1px solid #d5dbe4; margin-top: 18px; padding-top: 14px; }
+  .alarm { display: none; margin-top: 10px; background: #fff4d6; border: 1px solid #f0d58a; color: #7a5600; padding: 8px 12px; border-radius: 8px; font-size: 15px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Fryderyk – pomocnik</h1>
-  <p>Pomaga uzupełniać tematy i frekwencję w dzienniku Fryderyk. Niczego nie zapisuje bez Twojego zatwierdzenia.</p>
+  <p class="lead">Pomaga uzupełniać tematy i frekwencję w dzienniku Fryderyk. Niczego nie zapisuje bez Twojego zatwierdzenia.</p>
+
+  <div class="przegladarka" aria-hidden="true">
+    <div class="pasek-adresu"><span class="kropki"><span></span><span></span><span></span></span><span class="adres">psm…fryderyk.edu.pl</span></div>
+    <div class="zakladki">
+      <span class="zakl"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3.6l1.6 1.8h5.8A1.5 1.5 0 0 1 15 4.3v7.2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 11.5z" fill="#f2b84b"/></svg>Szkoła</span>
+      <span class="zakl"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3.6l1.6 1.8h5.8A1.5 1.5 0 0 1 15 4.3v7.2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 11.5z" fill="#f2b84b"/></svg>Nuty</span>
+      <span class="zakl cel"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M5 12.5V2.2l8-1.7v9.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="3.2" cy="12.6" r="2.4" fill="currentColor"/><circle cx="11.2" cy="10.6" r="2.4" fill="currentColor"/></svg>Upuść tutaj</span>
+      <span class="zakl"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3.6l1.6 1.8h5.8A1.5 1.5 0 0 1 15 4.3v7.2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 11.5z" fill="#f2b84b"/></svg>Poczta</span>
+      <span class="zakl"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3.6l1.6 1.8h5.8A1.5 1.5 0 0 1 15 4.3v7.2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 11.5z" fill="#f2b84b"/></svg>Przepisy</span>
+    </div>
+    <div class="scena">
+      <svg class="strzalka" width="60" height="160" viewBox="0 0 60 160">
+        <path d="M30 156 C 30 110, 30 60, 30 14" fill="none" stroke="#1f8a4c" stroke-width="3" stroke-dasharray="7 7">
+          <animate attributeName="stroke-dashoffset" from="28" to="0" dur="0.9s" repeatCount="indefinite"/></path>
+        <path d="M16 26 L30 8 L44 26" fill="none" stroke="#1f8a4c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="przycisk duch"><span class="uchwyt"><i></i><i></i><i></i><i></i><i></i><i></i></span>♪ Fryderyk – pomocnik</span>
+      <a class="przycisk" id="zakladka" href="#" draggable="true" title="Przeciągnij mnie na pasek zakładek">
+        <span class="uchwyt"><i></i><i></i><i></i><i></i><i></i><i></i></span>♪ Fryderyk – pomocnik</a>
+      <span class="podpis">Chwyć niebieski przycisk myszką i przeciągnij go w górę – na pasek zakładek.</span>
+    </div>
+  </div>
+  <div class="alarm" id="alarm">Nie klikaj – <b>przeciągnij</b> przycisk na pasek zakładek (trzymając wciśnięty przycisk myszy).</div>
+
   <ol>
-    <li>Pokaż pasek zakładek: <kbd>Ctrl+Shift+B</kbd> (Mac: <kbd>⌘+Shift+B</kbd>).</li>
-    <li>Przeciągnij ten przycisk na pasek zakładek:<br><br>
-      <a class="zakladka" id="zakladka" href="#" onclick="alert('Nie klikaj – przeciągnij przycisk na pasek zakładek.'); return false;">Fryderyk – pomocnik</a></li>
+    <li>Jeśli nie widzisz paska zakładek pod paskiem adresu, naciśnij <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (na Macu <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>).</li>
+    <li>Przeciągnij niebieski przycisk <b>♪ Fryderyk – pomocnik</b> na pasek zakładek.</li>
     <li>Zaloguj się do dziennika Fryderyk i kliknij zakładkę.</li>
   </ol>
   <p class="uwaga">Dane uczniów nie opuszczają Twojego komputera – pomocnik działa tylko w otwartej karcie dziennika.
@@ -32,8 +90,10 @@
 <script>
   // Zakładka tylko dociąga aktualny skrypt z tego samego adresu co ta strona.
   var skrypt = new URL('fryderyk.js', location.href).href;
-  document.getElementById('zakladka').href = "javascript:(function(){var s=document.createElement('script');s.src='"
+  var a = document.getElementById('zakladka');
+  a.href = "javascript:(function(){var s=document.createElement('script');s.src='"
     + skrypt + "?v='+Date.now();s.onerror=function(){alert('Nie udało się wczytać pomocnika. Sprawdź internet.')};document.body.appendChild(s)})();";
+  a.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('alarm').style.display = 'block'; });
 </script>
 </body>
 </html>
