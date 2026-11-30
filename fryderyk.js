@@ -1,0 +1,658 @@
+/* Fryderyk – pomocnik, wersja 2026-11-30 18:10. Bez danych uczniów. */
+(function () {
+'use strict';
+const BIB = {"wersja":1,"opis":"Biblioteka tematów lekcji instrumentu głównego. Bez danych uczniów. Poziom 1–12: 1–6 = SM I st., 7–12 = SM II st.","etapy":{"dz":{"nazwa":"SM I st. – cykl 6-letni (dziecięcy)","poziomy":[1,2,3,4,5,6]},"md":{"nazwa":"SM I st. – cykl 4-letni (młodzieżowy)","poziomy":[2,3,5,6]},"osm1":{"nazwa":"OSM I st. (do weryfikacji)","poziomy":[1,1,2,3,4,5,5,6]},"2st":{"nazwa":"SM II st.","poziomy":[7,8,9,10,11,12]},"osm2":{"nazwa":"OSM II st. (do weryfikacji)","poziomy":[7,8,9,10,11,12]}},"gamy":{"dur":["C","G","F","D","B","A","Es","E","As","H","Des","Fis","Ges","Cis","Ces"],"moll":["a","e","d","h","g","fis","c","cis","f","gis","b","dis","es","ais","as"],"znaki":[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7],"maksZnakow":{"1":1,"2":2,"3":3,"4":4,"5":4,"6":5,"7":5,"8":6,"9":7,"10":7,"11":7,"12":7},"lekcjiNaGame":3,"co":{"gama":3,"etiuda":4}},"instrumenty":{"flet":{"rodzina":"deteDrewniane","wykryj":"\\bfle[tc]"},"obój":{"rodzina":"deteDrewniane","wykryj":"\\bobo[jóju]"},"klarnet":{"rodzina":"deteDrewniane","wykryj":"klarne[tc]"},"fagot":{"rodzina":"deteDrewniane","wykryj":"fago[tc]"},"saksofon":{"rodzina":"deteDrewniane","wykryj":"saksofon"},"trąbka":{"rodzina":"deteBlaszane","wykryj":"trąb[kc]"},"waltornia":{"rodzina":"deteBlaszane","wykryj":"waltorn"},"puzon":{"rodzina":"deteBlaszane","wykryj":"puzon"},"tuba":{"rodzina":"deteBlaszane","wykryj":"\\btub[aiey]"},"skrzypce":{"rodzina":"smyczkowe","wykryj":"skrzyp"},"altówka":{"rodzina":"smyczkowe","wykryj":"altów[kc]"},"wiolonczela":{"rodzina":"smyczkowe","wykryj":"wiolonczel"},"kontrabas":{"rodzina":"smyczkowe","wykryj":"kontrabas"},"fortepian":{"rodzina":"klawiszowe","wykryj":"fortepian"},"gitara":{"rodzina":"szarpane","wykryj":"gitar"},"harfa":{"rodzina":"szarpane","wykryj":"harf"},"akordeon":{"rodzina":"akordeon","wykryj":"akordeon"},"perkusja":{"rodzina":"perkusja","wykryj":"perkus"}},"rodziny":{"deteDrewniane":{"akompaniator":true,"gamy":true,"slownik":{"opracowanie":"opracowanie artykulacji i oddechów","dzwiek":"praca nad brzmieniem i jakością dźwięku","technika":"praca nad biegłością palcową"}},"deteBlaszane":{"akompaniator":true,"gamy":true,"slownik":{"opracowanie":"opracowanie artykulacji i oddechów","dzwiek":"praca nad brzmieniem i jakością dźwięku","technika":"praca nad elastycznością zadęcia i precyzją artykulacji"}},"smyczkowe":{"akompaniator":true,"gamy":true,"slownik":{"opracowanie":"opracowanie smyczkowania i palcowania","dzwiek":"praca nad prowadzeniem smyczka i jakością dźwięku","technika":"praca nad intonacją i zmianami pozycji"}},"klawiszowe":{"akompaniator":false,"gamy":true,"slownik":{"opracowanie":"opracowanie palcowania i pedalizacji","dzwiek":"praca nad jakością dźwięku i równowagą planów","technika":"praca nad biegłością i niezależnością rąk"}},"szarpane":{"akompaniator":false,"gamy":true,"slownik":{"opracowanie":"opracowanie palcowania i aplikatury","dzwiek":"praca nad jakością i barwą dźwięku","technika":"praca nad biegłością i koordynacją rąk"}},"akordeon":{"akompaniator":false,"gamy":true,"slownik":{"opracowanie":"opracowanie miechowania i palcowania","dzwiek":"praca nad prowadzeniem miecha i jakością dźwięku","technika":"praca nad biegłością i niezależnością rąk"}},"perkusja":{"akompaniator":true,"gamy":false,"slownik":{"opracowanie":"opracowanie pałkowania i dynamiki","dzwiek":"praca nad jakością i równością uderzenia","technika":"praca nad techniką pałek i koordynacją"}}},"segmenty":{"gama":[{"od":1,"do":2,"etap":0,"t":"Gama {gama} – nauka, ćwiczenie legato i non legato w wolnym tempie"},{"od":1,"do":2,"etap":1,"t":"Gama {gama}, trójdźwięk – ćwiczenie różnymi sposobami"},{"od":1,"do":2,"etap":2,"t":"Gama {gama}, trójdźwięk – utrwalenie"},{"od":3,"do":6,"etap":0,"t":"Gama {gama}, pasaże, D7 – nauka, sposoby ćwiczenia"},{"od":3,"do":6,"etap":1,"t":"Gama {gama}, pasaże, D7, tercje – ćwiczenie różnymi sposobami artykulacji"},{"od":3,"do":6,"etap":2,"t":"Gama {gama}, pasaże, D7 – utrwalenie, gra w szybszym tempie"},{"od":7,"do":12,"etap":0,"t":"Gama {gama}, pasaże, D7, czterodźwięk zmniejszony – nauka, sposoby ćwiczenia"},{"od":7,"do":12,"etap":1,"t":"Gama {gama}, pasaże, D7, czterodźwięk zmniejszony, interwały – ćwiczenie sposobami legato i non legato"},{"od":7,"do":12,"etap":2,"t":"Gama {gama}, pasaże, interwały – utrwalenie, ćwiczenie w szybszym tempie z metronomem"}],"gamaInne":[{"od":7,"do":12,"t":"Skale całotonowe i chromatyczna – sposoby ćwiczenia i realizacji, wprawki"},{"od":3,"do":12,"t":"Gamy – omówienie wymagań egzaminacyjnych, sposoby ćwiczenia i realizacji"}],"etiuda":[{"od":1,"do":12,"etap":0,"t":"{etiuda} – rozczytanie, praca nad tekstem"},{"od":1,"do":12,"etap":1,"t":"{etiuda} – praca nad tekstem c.d., ćwiczenie wybranych fragmentów różnymi sposobami"},{"od":1,"do":12,"etap":2,"t":"{etiuda} – {technika}, precyzja tekstu i artykulacji"},{"od":1,"do":12,"etap":3,"t":"{etiuda} – ćwiczenie z metronomem, dochodzenie do właściwego tempa"},{"od":1,"do":12,"etap":4,"t":"{etiuda} – powtórzenie, utrwalenie, opanowanie z pamięci"}],"utwor":[{"od":1,"do":3,"etap":0,"t":"{utwor} – nauka utworu: czytanie nut, liczenie rytmu, nauka fragmentami"},{"od":1,"do":3,"etap":1,"t":"{utwor} – nauka utworu c.d., {opracowanie}"},{"od":1,"do":3,"etap":2,"t":"{utwor} – utrwalenie tekstu, gra w równym pulsie"},{"od":1,"do":3,"etap":3,"t":"{utwor} – dynamika i charakter utworu"},{"od":1,"do":3,"etap":4,"t":"{utwor} – gra z pamięci, przygotowanie do występu"},{"od":4,"do":12,"etap":0,"t":"{utwor} – rozczytanie utworu, omówienie formy i charakteru, słuchanie nagrań"},{"od":4,"do":12,"etap":1,"t":"{utwor} – rozczytanie w wolnym tempie, {opracowanie}"},{"od":4,"do":12,"etap":2,"t":"{utwor} – praca nad tekstem, ćwiczenie wybranych fragmentów"},{"od":4,"do":12,"etap":3,"t":"{utwor} – praca nad tekstem c.d., utrwalenie, precyzja rytmiczna"},{"od":4,"do":12,"etap":4,"t":"{utwor} – ćwiczenie trudnych fragmentów różnymi sposobami rytmiczno-artykulacyjnymi, {technika}"},{"od":4,"do":12,"etap":5,"t":"{utwor} – praca nad precyzją pulsu i rytmu, ćwiczenie z metronomem, dochodzenie do tempa"},{"od":4,"do":12,"etap":6,"t":"{utwor} – kształtowanie frazy, różnicowanie dynamiki i artykulacji"},{"od":4,"do":12,"etap":7,"t":"{utwor} – {dzwiek}, kształtowanie barwy"},{"od":4,"do":12,"etap":8,"t":"{utwor} – opanowanie formy utworu, praca nad interpretacją i stylem"},{"od":4,"do":12,"etap":9,"t":"{utwor} – opanowanie gry z pamięci, utrwalenie"},{"od":4,"do":12,"etap":10,"t":"{utwor} – gra całości, przygotowanie do występu, praca nad koncentracją"}],"akompaniator":[{"od":1,"do":12,"t":"Praca z akompaniatorem – {utwor}, opanowanie formy utworu, precyzja intonacji, pulsu i artykulacji"},{"od":1,"do":12,"t":"Praca z akompaniatorem – {utwor}, doskonalenie zgrania z fortepianem, precyzja rytmu i pulsu"}]},"wspolne":[{"od":1,"do":12,"kiedy":"wrzesien","t":"Uroczyste rozpoczęcie roku szkolnego."},{"od":1,"do":12,"kiedy":"wrzesien","t":"Spotkanie organizacyjne. Ustalenie planu zajęć. Omówienie wymagań programowych i systemu oceniania oraz planowanych terminów występów i przesłuchań."},{"od":1,"do":12,"kiedy":"wrzesien","t":"Omówienie propozycji repertuarowych, wybór programu do realizacji."},{"od":1,"do":12,"kiedy":"styczen","t":"Przygotowanie do przesłuchania śródrocznego – gra programu w całości."},{"od":1,"do":12,"kiedy":"luty","t":"Omówienie przesłuchania i klasyfikacji śródrocznej. Ustalenie planu pracy na II półrocze."},{"od":1,"do":12,"kiedy":"maj","t":"Przygotowanie do egzaminu promocyjnego – gra programu w całości, próba estradowa."},{"od":1,"do":12,"kiedy":"czerwiec","t":"Podsumowanie pracy w roku szkolnym. Omówienie repertuaru na kolejny rok."},{"od":1,"do":12,"t":"Popis klasowy – przygotowanie, próba estradowa."},{"od":1,"do":12,"t":"Czytanie a vista – ćwiczenie na łatwych utworach."},{"od":1,"do":12,"t":"Gra w duecie z nauczycielem – ćwiczenie umiejętności gry zespołowej."},{"od":1,"do":12,"t":"Słuchanie i analiza nagrań wybranych wykonawców."},{"od":4,"do":12,"t":"Przygotowanie do konkursu – praca nad programem konkursowym."},{"od":6,"do":6,"t":"Przygotowanie do egzaminu końcowego – gra programu w całości."},{"od":12,"do":12,"t":"Przygotowanie do egzaminu dyplomowego – gra programu w całości z akompaniatorem."}],"praca_nad_utworem":["Rozczytanie nowego utworu – analiza tonacji, metrum i budowy formalnej","Praca nad czystością intonacji w przebiegach melodycznych","Stabilizacja pulsu i rytmu – praca z metronomem","Kształtowanie frazy, planowanie kulminacji","Różnicowanie dynamiki i barwy dźwięku","Realizacja oznaczeń agogicznych i artykulacyjnych","Wyodrębnienie i wyćwiczenie miejsc trudnych technicznie","Praca nad pamięcią muzyczną – analiza formy","Czytanie a vista – wyprzedzanie wzrokiem","Próba z akompaniatorem – zgranie z fortepianem","Przygotowanie do występu – próba estradowa, opanowanie tremy","Omówienie występu na przesłuchaniu, egzaminie lub popisie"],"technika":{"_opis":"Tematy techniczne: instrument → zakres poziomów 'od-do' (1–6 = SM I st., 7–12 = SM II st.) → lista. Źródło: programy nauczania, opracowanie własne + Gemini (poprawione).","flet":{"1-2":["Prawidłowa postawa i punkty podparcia fletu (broda, palec wskazujący lewej ręki, kciuk prawej ręki)","Kształtowanie zadęcia na główce fletu – kierunek i skupienie strumienia powietrza","Ćwiczenia oddechowe – oddech przeponowo-żebrowy, podparcie oddechowe","Wydobycie pierwszych dźwięków w I oktawie, podstawowe chwyty lewej i prawej ręki","Atak dźwięku językiem (sylaba „tu”) – artykulacja non legato i legato","Pielęgnacja instrumentu – składanie, czyszczenie i przechowywanie fletu","Długie dźwięki – praca nad równością i jakością dźwięku","Nauka aplikatury nowych dźwięków, ćwiczenia w czytaniu nut"],"2-3":["Przejście do II oktawy – przedęcia, zmiana kąta zadęcia i napięcia warg","Wyrównanie barwy i intonacji między I a II oktawą","Płynne przejście przez dźwięki c2–d2 – synchronizacja palców","Wprowadzenie staccato pojedynczego i portato"],"3-6":["Ćwiczenia na długich dźwiękach, praca nad brzmieniem w dolnym i środkowym rejestrze","Ćwiczenie przedęć, praca nad elastycznością zadęcia i zmianą rejestrów","Rozszerzanie skali w III oktawę – aplikatura, intonacja i dynamika piano","Chwyty pomocnicze i trylowe","Crescendo i diminuendo na długich dźwiękach z kontrolą intonacji","Artykulacja – legato, staccato, łączenie różnych artykulacji, wprawki","Gama chromatyczna – aplikatura i równość przebiegów"],"4-8":["Wprowadzenie podwójnego staccato (sylaby „tu-ku”) – ćwiczenia w wolnym tempie","Podstawy wibracji przeponowej jako środka ekspresji"],"5-6":["Rozszerzenie skali do c4 – czystość intonacji w skrajnych rejestrach","Wprowadzenie potrójnego staccato (sylaby „tu-ku-tu”)","Ornamentyka i artykulacja w sonatach barokowych","Świadome operowanie wibracją i barwą dźwięku – otwarcie gardła, rezonans"],"4-12":["Doskonalenie techniki oddechu – ćwiczenia na długich dźwiękach","Ćwiczenia kontrolujące poprawną postawę i swobodę aparatu gry"],"7-12":["Podwójne i potrójne staccato we wszystkich rejestrach – ćwiczenia w różnych tempach","Biegłość palcowa we wszystkich gamach durowych, molowych, chromatycznej i całotonowych","Flażolety – praca nad elastycznością zadęcia","Wyrównanie brzmienia w całej skali instrumentu, pochody chromatyczne","Ćwiczenia intonacyjne z dźwiękiem burdonowym i stroikiem","Praca nad techniką wibracji, różnicowanie wibracji w zależności od stylu","Stylistyka barokowa i klasyczna – wykonawstwo historyczne, ornamentyka","Studium partii orkiestrowych – wybrane sola"],"8-12":["Współczesne techniki wykonawcze – frullato, jet whistle, key clicks, glissando, multifonia","Gra na flecie piccolo – wprowadzenie, praca nad zadęciem i intonacją"]},"obój":{"1-2":["Prawidłowa postawa, ułożenie rąk i wyważenie instrumentu","Kształtowanie zadęcia na podwójnym stroiku, podparcie oddechowe","Gospodarowanie powietrzem – wydech nadmiaru powietrza przed wdechem","Chwyty w I oktawie, przejście na klapę oktawową","Atak dźwięku językiem na stroik – non legato, legato, staccato"],"3-4":["Rozszerzenie skali w dół (do b/h) i w górę (do d3/e3)","Klapy alternatywne (lewe F, lewe Es) i klapa półotwarta","Korekta intonacji głębokością włożenia stroika i ciśnieniem powietrza","Wprowadzenie wibracji przeponowej, kształtowanie kantyleny"],"5-6":["Stabilność dźwięku i intonacji w wysokim rejestrze (do f3/g3)","Pielęgnacja, czyszczenie i drobna korekta stroika","Biegłość palcowa w trudnych połączeniach klap – małe palce obu rąk","Ornamentyka barokowa i klasyczna w sonatach i koncertach"],"7-12":["Samodzielne wykonywanie i skrobanie stroików – dopasowanie do zadęcia","Podwójne staccato i frullato, praca nad wytrzymałością warg","Współczesne techniki – multifonia, ćwierćtony, oddech permanentny","Studium partii orkiestrowych – sola symfoniczne, podawanie stroju orkiestrze","Gra na rożku angielskim – wprowadzenie"]},"klarnet":{"1-1":["Prawidłowa postawa, trzymanie instrumentu, oparcie na prawym kciuku","Kształtowanie zadęcia na pojedynczym stroiku, stabilne podparcie oddechowe","Rejestr niski (chalumeau) – szczelne zakrywanie otworów palcami","Atak dźwięku językiem (non legato, legato), wyrównanie barwy dźwięku","Pielęgnacja instrumentu, zakładanie stroika i ligatury"],"2-2":["Przekraczanie progu rejestrowego – klapa duodecymowa, przejście chalumeau–clarino","Płynne łączenie dźwięków na przejściu a1–h1","Wprowadzenie staccato i portato"],"3-4":["Rozszerzenie skali w rejestr altissimo (c3–g3)","Chwyty pomocnicze i alternatywne – małe palce lewej i prawej ręki","Intonacja i barwa w skrajnych dynamikach – subtone w pianissimo, pełne forte","Szybkość i lekkość pojedynczego staccato"],"5-6":["Gama chromatyczna w pełnej skali instrumentu","Dobór i korekta stroików – wpływ twardości stroika na barwę i artykulację","Repertuar klasyczny i romantyczny – artykulacja i frazowanie"],"7-12":["Biegłość w rejestrze altissimo (do c4) – precyzja chwytów i intonacji","Techniki współczesne – glissando, frullato, multifonia, slap, oddech permanentny","Transpozycja a vista – klarnet in A i in B","Studium partii orkiestrowych, wprowadzenie do gry na klarnecie basowym lub Es"]},"fagot":{"1-2":["Prawidłowa postawa i wyważenie instrumentu (pasek, podpórka)","Kształtowanie zadęcia na podwójnym stroiku, głębokie podparcie oddechowe","Zakrywanie otworów, klapy kciukowe lewej i prawej ręki","Skala w rejestrze niskim i średnim, czytanie nut w kluczu basowym","Atak dźwięku językiem – non legato, legato, staccato"],"3-4":["Technika półotworu (half-hole) i klapy rejestrowe","Rozszerzenie skali w dół (do B1) i w górę (do g1/a1)","Czytanie nut w kluczu tenorowym","Wibracja przeponowa, śpiewność frazy kantylenowej"],"5-6":["Koordynacja kciuków w szybkich przebiegach","Wprowadzenie podwójnego staccato, artykulacja w skokach interwałowych","Pielęgnacja i dopasowanie stroika fagotowego","Stylistyka koncertów i sonat barokowych i klasycznych"],"7-12":["Wysoki rejestr (do e2/f2) – chwyty, klucz wiolinowy","Samodzielne wykonywanie i korekta stroików","Techniki współczesne – frullato, multifonia, mikrointerwały, oddech permanentny","Studium partii orkiestrowych, wprowadzenie do gry na kontrafagocie"]},"saksofon":{"1-2":["Prawidłowa postawa, regulacja paska, trzymanie instrumentu","Zakładanie stroika i ligatury, pielęgnacja instrumentu","Kształtowanie zadęcia, podparcie oddechowe","Atak dźwięku językiem – non legato, legato","Skala w rejestrze dolnym i środkowym, klapa oktawowa"],"3-6":["Wyrównanie brzmienia między rejestrami, dźwięki najniższe (b–c1)","Klapy boczne i chwyty alternatywne","Korekta intonacji zadęciem","Staccato pojedyncze – szybkość i lekkość","Wprowadzenie wibracji szczękowej","Dynamika – kontrola dźwięku w piano i forte"],"7-12":["Rejestr altissimo – chwyty i kontrola zadęcia","Podwójne staccato","Techniki współczesne – slap, frullato, multifonia, growl, subtone","Stylistyka klasyczna i jazzowa – różnice w artykulacji i brzmieniu","Gra na innych saksofonach z rodziny (sopranowy, tenorowy, barytonowy)"]},"trąbka":{"1-1":["Prawidłowa postawa, trzymanie instrumentu, swoboda obręczy barkowej","Oddech przeponowy, ćwiczenia na ustniku (buzzing)","Wydobycie dźwięków naturalnych bez dociskania ustnika","Podstawowa skala i kombinacje wentyli","Atak dźwięku sylabą „tu”, łączenie dźwięków"],"2-2":["Przedęcia (lip slurs) – przejścia między alikwotami bez języka","Rozszerzenie skali w dół i w górę","Korekta intonacji krąglikami 1. i 3. wentyla","Wprowadzenie staccato i marcato"],"3-4":["Wytrzymałość zadęcia – planowanie odpoczynku","Rozszerzenie skali w górę ze swobodnym przepływem powietrza","Gra z tłumikami – barwa i korekta intonacji","Gama chromatyczna"],"5-6":["Wprowadzenie podwójnego i potrójnego staccato","Skala do b2/h2 w różnych dynamikach","Kantylena – prowadzenie długiej frazy bez utraty jakości dźwięku"],"7-12":["Podwójne i potrójne staccato w szybkich przebiegach","Wysoki rejestr – stabilność zadęcia i nośność dźwięku","Transpozycja a vista (stroje C, D, Es, F, A)","Gra na trąbce piccolo i flugelhornie – wprowadzenie","Studium partii orkiestrowych – fanfary, sygnały, sola"]},"waltornia":{"1-2":["Prawidłowa postawa, ułożenie prawej ręki w czarze, podparcie instrumentu","Oddech przeponowy, zadęcie na ustniku (buzzing)","Trafianie w alikwoty – słuchowe wyobrażenie dźwięku przed atakiem","Podstawowa skala i kombinacje wentyli","Atak dźwięku (non legato, legato), przedęcia wargowe"],"3-4":["Wentyl kciukowy – strój F i B w waltorni podwójnej","Korekta intonacji ułożeniem prawej ręki w czarze","Rozszerzenie skali, elastyczność zadęcia","Staccato, marcato, gra kantylenowa"],"5-6":["Dźwięki kryte (gestopft) – zamknięcie czary i korekta chwytów","Podstawy transpozycji – strój Es i C","Wprowadzenie podwójnego staccato, kondycja zadęcia","Artykulacja klasyczna w koncertach W. A. Mozarta"],"7-12":["Transpozycja a vista we wszystkich strojach orkiestrowych","Klucz basowy (stary i nowy zapis), niski rejestr","Techniki – cuivré, glissando po alikwotach, tryle wargowe, frullato","Studium partii orkiestrowych – sola symfoniczne i operowe, gra w sekcji"]},"puzon":{"1-2":["Prawidłowa postawa, wyważenie instrumentu, swoboda prawego nadgarstka","Oddech przeponowy, zadęcie na ustniku (buzzing)","Siedem pozycji suwaka – słuchowa kontrola intonacji","Koordynacja ruchu suwaka z atakiem języka","Klucz basowy, podstawowa skala"],"3-4":["Legato suwakowe – miękki atak sylabą „du”","Pozycje alternatywne – skracanie drogi suwaka","Rozszerzenie skali w dół i w górę","Staccato, marcato, gra z tłumikiem"],"5-6":["Kwartwentyl – pozycje skrócone","Wprowadzenie podwójnego staccato, glissando jako środek wyrazu","Klucz tenorowy","Nośność i szlachetność brzmienia w kantylenie i forte"],"7-12":["Wysoki rejestr, klucz altowy, puzon altowy – wprowadzenie","Puzon basowy – dźwięki pedałowe, wentyle","Techniki współczesne – frullato, multifonia, wah-wah","Studium partii orkiestrowych – chorały, sola, intonacja w sekcji"]},"tuba":{"1-2":["Prawidłowa postawa, ustawienie i podparcie instrumentu","Głęboki oddech przeponowy – gospodarowanie dużą ilością powietrza","Zadęcie na dużym ustniku (buzzing), stabilne alikwoty","Podstawowa skala w kluczu basowym, kombinacje wentyli","Atak dźwięku sylabą „to/tu” – non legato, legato"],"3-4":["4. wentyl i krągliki – korekta intonacji w niskim rejestrze","Rozszerzenie skali w rejestr pedałowy i w górę","Staccato i marcato – precyzja ataku","Kondycja oddechowa – planowanie oddechów w utworze"],"5-6":["Wprowadzenie podwójnego staccato, biegłość w pasażach","Różnicowanie barwy – od fundamentu basowego do kantyleny","Gama chromatyczna"],"7-12":["Biegłość we wszystkich rejestrach","Tuba basowa (F/Es) i kontrabasowa (C/B) – dostosowanie zadęcia i chwytów","Techniki współczesne – frullato, multifonia","Studium partii orkiestrowych – fundament sekcji blaszanej, sola"]},"skrzypce":{"1-1":["Prawidłowa postawa, ułożenie skrzypiec na obojczyku","Trzymanie smyczka – ułożenie palców, rozluźnienie prawej ręki","Prowadzenie smyczka na pustych strunach – punkt styku, prosty tor","Zmiana strun i kierunku smyczka przy żabce i przy szpicu","Ustawienie lewej ręki, stawianie palców w I pozycji","Détaché i podział smyczka (cały, połowa, środek)","Wprowadzenie legato (2 i 4 dźwięki na smyczek)","Pizzicato prawą ręką"],"2-2":["Układy palców w I pozycji – półtony między palcami","Staccato i portato","Podział smyczka w rytmach punktowanych i synkopach","Jakość i nośność dźwięku – prędkość i nacisk smyczka","Proste dwudźwięki z pustą struną"],"3-3":["Wprowadzenie III pozycji – orientacja na gryfie, intonacja","Zmiana pozycji I–III z dźwiękiem pośrednim","Ćwiczenia przygotowujące do wibracji","Wprowadzenie martelé","Przednutki krótkie i długie w utworach klasycznych"],"4-4":["Wprowadzenie II pozycji, łączenie pozycji I–II–III","Podstawy spiccato w środku smyczka","Ciągłość wibracji w legato","Dwudźwięki w I pozycji (tercje, seksty)","Flażolety naturalne"],"5-6":["Pozycje IV i V – wysokie rejestry gryfu","Gamy i pasaże trzyoktawowe – planowanie zmian pozycji","Gamy w dwudźwiękach (tercje, seksty, oktawy) w wolnym tempie","Polifonia w utworach barokowych – prowadzenie dwóch głosów","Różnicowanie smyczkowań – spiccato, martelé, legato kantylenowe","Akordy trzy- i czterodźwiękowe – łamanie akordów","Wibracja jako środek ekspresji – amplituda i częstotliwość"],"7-8":["Pozycje wysokie (VI–IX), orientacja na końcu podstrunnicy","Smyczkowania wirtuozowskie – sautillé, staccato lotne","Oktawy palcowane, decymy, pasaże wielooktawowe","Flażolety sztuczne","Barwa dźwięku – sul tasto, sul ponticello"],"9-12":["Polifonia J. S. Bacha – sonaty i partity, prowadzenie głosów","Ricochet w etiudach i kaprysach","Różnicowanie wibracji i artykulacji w zależności od stylu","Studium partii orkiestrowych – smyczkowanie i intonacja w grupie"],"11-12":["Kadencja koncertu – budowa formy, wirtuozeria","Techniki współczesne muzyki XX i XXI wieku"]},"altówka":{"1-2":["Prawidłowa postawa z uwzględnieniem wielkości altówki","Ułożenie lewej ręki i rozstaw palców w I pozycji","Wydobycie pełnego dźwięku na strunach C i G – oparcie smyczka","Czytanie nut w kluczu altowym","Détaché, legato, staccato, punkt styku"],"3-4":["Wprowadzenie III i II pozycji","Podstawy wibracji","Martelé i spiccato – dobór miejsca na smyczku","Czytanie nut w kluczu wiolinowym","Dwudźwięki (tercje, seksty), gamy dwuoktawowe ze zmianą pozycji"],"5-6":["Pozycje IV–V, łączenie klucza altowego i wiolinowego","Gamy trzyoktawowe, gamy w dwudźwiękach","Polifonia barokowa – prowadzenie głosów i akordy","Nośność brzmienia w rejestrze niskim i środkowym"],"7-12":["Pozycje wysokie, ułożenie kciuka","Sautillé, ricochet, staccato","Suity wiolonczelowe J. S. Bacha w transkrypcji – arpeggia, akordy, frazowanie","Studium partii orkiestrowych","Forma koncertu i sonaty romantycznej"]},"wiolonczela":{"1-1":["Prawidłowa postawa, regulacja nóżki, oparcie instrumentu","Trzymanie smyczka, rozluźnienie prawego barku","Prowadzenie smyczka na pustych strunach – płaszczyzny strun","Ustawienie lewej ręki w I pozycji – kciuk i palce","Détaché, legato, pizzicato"],"2-2":["Układ rozszerzony lewej ręki","Półpozycja – orientacja na gryfie, intonacja","Ciężar i prędkość smyczka na strunach C i G","Staccato, portato, rytmy punktowane"],"3-3":["Wprowadzenie IV pozycji","Zmiana pozycji I–IV – ruch ramienia, precyzja","Wprowadzenie II i III pozycji","Podstawy wibracji","Martelé, początki spiccato"],"4-4":["Pozycje przejściowe (V–VII)","Czytanie nut w kluczu tenorowym","Flażolety naturalne","Dwudźwięki (tercje, seksty, oktawy)","Wibracja w kantylenie"],"5-6":["Wprowadzenie pozycji kciukowej","Gamy trzyoktawowe, gamy w dwudźwiękach","Suity J. S. Bacha – prowadzenie głosów, łamanie akordów","Czytanie nut w kluczu wiolinowym"],"7-12":["Pozycja kciukowa – skoki, oktawy, pasaże czterooktawowe","Sautillé, ricochet, szybkie spiccato","Flażolety sztuczne, dwudźwięki w wysokich pozycjach","Interpretacja Suit J. S. Bacha – artykulacja, retoryka barokowa","Studium partii orkiestrowych – unisono grupy, sola"]},"kontrabas":{"1-2":["Prawidłowa postawa (stojąca lub na stołku), regulacja nóżki","Trzymanie smyczka (chwyt francuski lub niemiecki), ciężar ręki na strunie","Czysty dźwięk na pustych strunach – punkt styku","Lewa ręka w półpozycji i I pozycji – palcowanie 1–2–4","Pizzicato"],"3-4":["Pozycje II, II½, III, III½","Zmiana pozycji – ruch ramienia, intonacja","Wprowadzenie IV pozycji","Détaché, legato, staccato, martelé","Podstawy wibracji, śpiewna fraza"],"5-6":["Pozycje przejściowe (V–VII)","Wprowadzenie pozycji kciukowej","Flażolety naturalne","Spiccato na grubych strunach","Klucz tenorowy i wiolinowy"],"7-12":["Pozycja kciukowa – wysokie rejestry","Dwudźwięki, akordy, flażolety sztuczne","Szybkie przebiegi détaché w niskim rejestrze","Studium partii orkiestrowych – recytatywy, sola","Strój solowy – koncerty i sonaty"]},"fortepian":{"1-2":["Prawidłowa postawa przy instrumencie, wysokość siedzenia","Swobodny aparat gry – rozluźnienie ramion i nadgarstków","Ułożenie ręki i palców, wydobycie dźwięku ciężarem ręki","Orientacja na klawiaturze, czytanie nut w kluczu wiolinowym i basowym","Non legato, legato, staccato","Gra rękami osobno i razem – koordynacja"],"3-4":["Podkładanie kciuka – płynność przebiegów gamowych","Akordy i pasaże – rozluźnienie przy szerokich rozpiętościach","Wprowadzenie pedału prawego – pedalizacja synkopowana","Polifonia – prowadzenie dwóch głosów","Dynamika i równowaga między melodią a akompaniamentem","Kadencja T–S–D–T w tonacjach gam"],"5-6":["Gamy w ruchu równoległym i przeciwnym, gamy w tercjach i decymach","Oktawy – swoboda nadgarstka","Tryle i ozdobniki w muzyce barokowej i klasycznej","Polifonia trzygłosowa – inwencje i sinfonie","Pedalizacja w muzyce romantycznej"],"7-12":["Biegłość w gamach, pasażach i arpeggiach we wszystkich tonacjach","Technika oktawowa i akordowa w szybkich tempach","Polifonia – preludia i fugi J. S. Bacha","Różnicowanie artykulacji i pedalizacji w zależności od stylu","Technika pedału lewego i środkowego","Kształtowanie formy sonatowej, cyklu wariacyjnego","Kameralistyka – gra w duecie i z innymi instrumentami"]},"gitara":{"1-2":["Prawidłowa postawa, podnóżek lub podpórka, trzymanie gitary","Ułożenie prawej ręki, uderzenie tirando i apoyando","Ułożenie lewej ręki, dociskanie strun","Gra na pustych strunach, nauka dźwięków w I pozycji","Pielęgnacja instrumentu, strojenie gitary"],"3-4":["Arpeggia – niezależność palców prawej ręki","Wprowadzenie barré (małe i duże)","Zmiany pozycji – nauka dźwięków w pozycjach II–V","Legato lewej ręki – wiązania wstępujące i zstępujące","Flażolety naturalne","Różnicowanie dynamiki i barwy (sul tasto, sul ponticello)"],"5-6":["Pozycje wysokie, orientacja na gryfie","Tremolo prawej ręki","Polifonia – prowadzenie głosów","Ozdobniki – tryle, mordenty","Flażolety sztuczne"],"7-12":["Biegłość w gamach i arpeggiach w całej skali gryfu","Rasgueado i techniki hiszpańskie","Transkrypcje muzyki barokowej – lutnia, vihuela","Techniki współczesne – efekty perkusyjne, pizzicato Bartóka","Gra w zespole gitarowym i kameralnym"]},"harfa":{"1-2":["Prawidłowa postawa, oparcie harfy o ramię, ułożenie rąk","Wydobycie dźwięku – domykanie palców do wnętrza dłoni","Orientacja na strunach (struny C i F), palcowanie 1–2–3–4","Tłumienie strun"],"3-4":["Pasaże i arpeggia – podkładanie kciuka, przekładanie palców","Haczyki lub pedały – zmiana tonacji","Glissando – dobór palca, zatrzymanie dźwięku","Niezależność rąk – melodia i akompaniament"],"5-6":["Flażolety pojedyncze i podwójne","Planowanie i zapisywanie zmian pedałowych","Szybkie przebiegi akordowe, tryle","Czystość brzmienia w rejestrze basowym"],"7-12":["Zaawansowana technika pedałowa – modulacje, enharmonia","Efekty sonorystyczne – près de la table, étouffé, glissanda wielodźwiękowe","Repertuar solowy – sonaty, fantazje, transkrypcje","Studium partii orkiestrowych – kadencje harfowe"]},"akordeon":{"1-2":["Prawidłowa postawa, regulacja pasów","Prowadzenie miecha – zmiana kierunku miecha bez przerwy w dźwięku","Ułożenie prawej ręki na klawiaturze, palcowanie","Lewa ręka – basy i akordy (system standardowy)","Koordynacja obu rąk i miecha"],"3-4":["Dynamika uzyskiwana miechem – crescendo, diminuendo","Rejestry – zmiana barwy dźwięku","Artykulacja miechem i palcami","Polifonia – prowadzenie dwóch głosów","Wprowadzenie basów melodycznych (konwertor)"],"5-6":["Tremolo miechowe (bellow shake)","Biegłość w gamach i pasażach na basach melodycznych","Polifonia trzygłosowa","Planowanie zmian miecha w formie utworu"],"7-12":["Zaawansowane techniki miecha – ricochet, tremolo trzy- i czterodźwiękowe","Transkrypcje muzyki barokowej – polifonia J. S. Bacha","Techniki współczesne i efekty sonorystyczne","Gra w zespole kameralnym"]},"perkusja":{"1-1":["Werbel: postawa i chwyt pałek (symetryczny)","Werbel: uderzenia pojedyncze i podwójne – kontrola odbicia","Dzwonki/ksylofon: uderzenia pojedyncze, orientacja na klawiaturze","Realizacja prostych rytmów w stałym pulsie"],"2-2":["Werbel: rudymenty – paradiddle, flam","Werbel: tremolo otwarte i zamknięte","Sztabki: gamy jedno- i dwuoktawowe","Instrumenty drobne: trójkąt, tamburyn, talerz zawieszony"],"3-4":["Kotły: postawa, miejsce uderzenia, tłumienie, strojenie kwarty i kwinty","Marimba/wibrafon: wprowadzenie gry czterema pałkami","Wibrafon: pedałowanie i tłumienie","Werbel: łączenie rudymentów, dynamika i akcenty"],"5-6":["Kotły: gra na 3–4 kotłach, krzyżowanie rąk, tremolo, przestrajanie","Marimba: technika czteropałkowa – rotacje","Werbel: drag, ruff, tremolo metryczne","Talerze orkiestrowe, bęben wielki, kastaniety"],"7-12":["Marimba/wibrafon: literatura solowa, prowadzenie czterech głosów","Kotły: przestrajanie na kotłach pedałowych, dobór pałek","Multiperkusja: ustawienie zestawu, koordynacja ruchów","Studium partii orkiestrowych – werbel, kotły, ksylofon, dzwonki"]}}};
+// Generator tematów lekcji z biblioteki (biblioteka/tematy.json).
+// Czysta logika: działa w przeglądarce (panel) i w Node (podgląd/testy). Nic nie zapisuje.
+
+const RZYMSKIE = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8 };
+
+function wykryjInstrument(bib, nazwaPrzedmiotu) {
+  const s = (nazwaPrzedmiotu || '').toLowerCase();
+  for (const [nazwa, d] of Object.entries(bib.instrumenty)) {
+    if (new RegExp(d.wykryj, 'i').test(s)) return nazwa;
+  }
+  return null;
+}
+
+// "III II st. (III2st)" → {etap:'2st', klasa:3}; "II md" → md; "IV dz" → dz.
+function wykryjKlase(bib, nazwaKlasy) {
+  const s = (nazwaKlasy || '').trim();
+  const m = s.match(/^(VIII|VII|VI|IV|V|III|II|I)\b\s*(.*)$/);
+  if (!m) return null;
+  const klasa = RZYMSKIE[m[1]];
+  const reszta = m[2].toLowerCase();
+  let etap = null;
+  if (/\bmd\b|c\.?\s*4/.test(reszta) && !/ii\s*st/.test(reszta)) etap = 'md';
+  else if (/\bdz\b|c\.?\s*6/.test(reszta) && !/ii\s*st/.test(reszta)) etap = 'dz';
+  else if (/osm/.test(reszta)) etap = /ii\s*st/.test(reszta) ? 'osm2' : 'osm1';
+  else if (/ii\s*st|2\s*st/.test(reszta)) etap = '2st';
+  else if (/\bi\s*st|1\s*st/.test(reszta)) etap = 'dz';
+  if (!etap) return { klasa, etap: null, poziom: null };
+  const poziomy = bib.etapy[etap].poziomy;
+  return { klasa, etap, poziom: poziomy[Math.min(klasa, poziomy.length) - 1] };
+}
+
+const pasuje = (x, poziom) => poziom >= x.od && poziom <= x.do;
+
+// Tematy techniczne instrumentu na poziomie (bib.technika: { instrument: { "od-do": [tematy] } }).
+// przesuniecie: nauczyciel może wybrać klasę niższą/wyższą (np. -1, +1).
+function technika(bib, instrument, poziom) {
+  const wynik = [];
+  for (const [zakres, lista] of Object.entries(bib.technika?.[instrument] || {})) {
+    const [od, doo] = zakres.split('-').map(Number);
+    if (poziom >= od && poziom <= doo) wynik.push(...lista);
+  }
+  return wynik;
+}
+
+function slownik(bib, instrument) {
+  const d = bib.instrumenty[instrument];
+  const r = d ? bib.rodziny[d.rodzina] : null;
+  return { ...(r?.slownik || {}), ...(d?.slownik || {}) };
+}
+
+// Gamy dozwolone na poziomie, na przemian dur i równoległa moll: C-dur, a-moll, G-dur, e-moll…
+function gamy(bib, poziom) {
+  const g = bib.gamy, maks = g.maksZnakow[String(poziom)] ?? 7, wynik = [];
+  g.dur.forEach((d, i) => {
+    if (g.znaki[i] <= maks) wynik.push(`${d}-dur`, `${g.moll[i]}-moll`);
+  });
+  return wynik;
+}
+
+const wypelnij = (t, slow, wart) =>
+  t.replace(/\{(\w+)\}/g, (_, k) => wart[k] ?? slow[k] ?? `{${k}}`);
+const zWielkiej = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function etapy(lista, poziom) {
+  const e = lista.filter((x) => pasuje(x, poziom));
+  return e.sort((a, b) => a.etap - b.etap);
+}
+
+// Pozycja z listy dla lekcji i: każda pozycja trwa `co` lekcji (bloki po kolei).
+// przesuniecie = ile lekcji pierwszej pozycji już było wcześniej (z historii).
+function blok(i, co, przesuniecie = 0) {
+  const p = i + przesuniecie;
+  return { nr: Math.floor(p / co), ulamek: co <= 1 ? 1 : (p % co) / (co - 1) };
+}
+const naEtap = (lista, ulamek) => lista[Math.round(ulamek * (lista.length - 1))];
+
+// Plan N lekcji: [{ temat, czesci, gama, etiuda, utwor }]. Na każdej lekcji: gama + etiuda + utwór.
+// o: { instrument, poziom, liczba, gamy[], etiudy[], utwory[], co:{gama,etiuda,utwor}, juz:{gama,etiuda,utwor} }
+//  - gamy/etiudy/utwory: listy z pola tekstowego (podpowiedziane z historii, nauczyciel może zmienić),
+//  - co: ile kolejnych lekcji na jedną gamę / etiudę (domyślnie 3 / 4); utwory idą równolegle,
+//  - juz: ile lekcji z bieżącą gamą/etiudą już było; juz.utwory = {utwór: liczba lekcji} (z historii).
+function planLekcji(bib, o) {
+  const { instrument, poziom, liczba } = o;
+  const slow = slownik(bib, instrument);
+  const rodzina = bib.rodziny[bib.instrumenty[instrument]?.rodzina] || {};
+  const seg = bib.segmenty;
+  const etGama = etapy(seg.gama, poziom), etEt = etapy(seg.etiuda, poziom), etUtw = etapy(seg.utwor, poziom);
+  const tech = technika(bib, instrument, poziom);
+  const juz = o.juz || {};
+  const co = { gama: bib.gamy.co.gama, etiuda: bib.gamy.co.etiuda, ...(o.co || {}) };
+
+  const listaGam = rodzina.gamy === false ? [] : (o.gamy?.length ? [...o.gamy] : []);
+  // brak gam (lub za mało) → kolejne z koła kwintowego dla poziomu
+  if (rodzina.gamy !== false) {
+    const potrzeba = Math.ceil((liczba + (juz.gama || 0)) / co.gama);
+    while (listaGam.length < potrzeba) listaGam.push(nastepnaGama(bib, poziom, listaGam.at(-1)));
+  }
+  const etiudy = o.etiudy || [];
+  const utwory = o.utwory?.length ? o.utwory : ['Utwór dowolny'];
+  // utwory idą równolegle (na zmianę, jak w historii nauczyciela); każdy przesuwa się od swojego
+  // bieżącego etapu (z historii) w stronę przygotowania do występu, max o kilka etapów na lekcję
+  const wzmiankiPlan = utwory.map((_, k) => [...Array(liczba)].filter((__, i) => i % utwory.length === k).length);
+  const etapUtw = utwory.map((u) => Math.min(etUtw.length - 2, o.juz?.utwory?.[u] || 0));
+  const krok = utwory.map((_, k) => Math.max(1, Math.ceil((etUtw.length - 1 - etapUtw[k]) / Math.max(1, wzmiankiPlan[k]))));
+  const akomp = rodzina.akompaniator && o.utwory?.length && poziom >= 2;
+  let iTech = 0, iAk = 0;
+
+  return [...Array(liczba)].map((_, i) => {
+    const czesci = [];
+    const w = {};
+    // gama (perkusja: zamiast gamy temat techniczny)
+    if (listaGam.length) {
+      const b = blok(i, co.gama, juz.gama);
+      w.gama = listaGam[b.nr];
+      czesci.push(wypelnij(naEtap(etGama, b.ulamek).t, slow, { gama: w.gama }));
+    } else if (tech.length) czesci.push(tech[iTech++ % tech.length]);
+    // etiuda: po wyczerpaniu listy → temat techniczny
+    const be = blok(i, co.etiuda, juz.etiuda);
+    if (be.nr < etiudy.length) {
+      w.etiuda = etiudy[be.nr];
+      czesci.push(wypelnij(naEtap(etEt, be.ulamek).t, slow, { etiuda: w.etiuda }));
+    } else if (tech.length) czesci.push(tech[iTech++ % tech.length]);
+    // utwór (na zmianę); co 4. lekcja – akompaniator, gdy utwór jest już opanowany w połowie
+    const k = i % utwory.length;
+    w.utwor = utwory[k];
+    const e = Math.min(etUtw.length - 1, etapUtw[k]);
+    if (akomp && e >= etUtw.length / 2 && i % 4 === 3) {
+      czesci.push(wypelnij(seg.akompaniator[iAk++ % seg.akompaniator.length].t, slow, { utwor: w.utwor }));
+    } else {
+      czesci.push(wypelnij(etUtw[e].t, slow, { utwor: w.utwor }));
+    }
+    etapUtw[k] = Math.min(etUtw.length - 1, etapUtw[k] + krok[k]);
+    const zdania = czesci.map((c) => zWielkiej(c.replace(/\.$/, '')) + '.');
+    // temat: jedna linia; wiersze: każda część (gama, etiuda, utwór) w osobnej linii – czytelniej
+    return { temat: zdania.join(' '), wiersze: zdania.join('\n'), czesci, ...w };
+  });
+}
+
+// Następna gama po podanej (dur → równoległa moll → kolejna dur…), w granicach poziomu.
+function nastepnaGama(bib, poziom, ostatnia) {
+  const lista = gamy(bib, poziom);
+  if (!ostatnia) {
+    const maks = bib.gamy.maksZnakow[String(poziom)] ?? 7;
+    return lista[Math.max(0, bib.gamy.znaki.indexOf(Math.max(0, maks - 2))) * 2] || lista[0];
+  }
+  const i = lista.findIndex((g) => g.toLowerCase() === ostatnia.toLowerCase());
+  return lista[(i + 1) % lista.length];
+}
+
+// ---------- odczyt kontekstu z historii tematów ucznia ----------
+
+const SKROTY = /(?:\b(?:cz|nr|op|z|zesz|fragm|np|tj|ok|c\.d|ww|jw|j\.w)|\b[A-ZŁŚŻŹĆ]|\b(?:Ph|Th|Ch|St))$/;
+// Dzieli temat na części (po ". " i "; "), nie tnąc skrótów typu "cz. I", "W. Popp", "nr 3".
+function czesciTematu(t) {
+  const kawalki = (t || '').split(/(?<=[.;])\s+/);
+  const wynik = [];
+  for (const k of kawalki) {
+    const poprz = wynik.at(-1);
+    if (poprz && SKROTY.test(poprz.replace(/[.;]$/, ''))) wynik[wynik.length - 1] = poprz + ' ' + k;
+    else wynik.push(k);
+  }
+  return wynik.map((x) => x.replace(/[.;]\s*$/, '').trim()).filter(Boolean);
+}
+
+const RE_GAMA = /\bGam[ay]\s+([A-Ha-h](?:is|es|s)?)[\s-]+(dur|moll?)\b/;
+const RE_ETIUDA = /Etiud[ay]\s+(?:[a-ząćęłńóśźż]+\s+)?nr\s*(\d+)/;
+const RE_KOMPOZYTOR = /^((?:[A-ZŁŚŻ][a-z]?\.\s?){1,3}\s?[A-ZŁŚŻ][\wąćęłńóśźż'-]+)\.?\s*[-–]\s*(.+)$/;
+const NIE_UTWOR = /^(gam|etiud|nr\b|praca z akomp|ćwicz|skale|wprawk|doskonal|spotkanie|omówienie|uroczyst|nieobecn|podczas|przygotowanie do|czytanie|słuchanie|czterodźw|aplikatur|praca nad|utwór dowolny)/i;
+const bezCudz = (s) => s.replace(/["„”]/g, '').trim();
+const nieUtwor = (s) => NIE_UTWOR.test(bezCudz(s)) || /^[a-ząćęłńóśźż]/.test(bezCudz(s));
+
+// Utwory wymienione w jednej części tematu, np. 'W. Popp -Koncert szwedzki cz. I - rozczytanie'
+// → ['W. Popp – Koncert szwedzki cz. I'];  'Koncert, Sonata cz. I - praca…' → ['Koncert', 'Sonata cz. I'].
+const CZYNNOSC = /\s+(rozczytanie|praca|ćwiczenie|utrwalenie|utrwalanie|powtórzenie|opanowanie)\b.*$/i;
+function utworyZCzesci(c) {
+  c = c.replace(/\s*,?\s*utw[óo]r dowolny/gi, '');
+  // "Praca z akompaniatorem - Sommer, koncert cz. I - …" → utwory po myślniku
+  const ak = c.match(/^praca z akompaniatorem\s*[-–]\s*(.+)$/i);
+  if (ak) c = ak[1].charAt(0).toUpperCase() + ak[1].slice(1);
+  const k = c.match(RE_KOMPOZYTOR);
+  if (k) {
+    const tytul = k[2].split(/\s+[-–]\s*|,\s/)[0].replace(CZYNNOSC, '').trim();
+    return nieUtwor(tytul) ? [] : [`${k[1]} – ${tytul}`];
+  }
+  if (nieUtwor(c)) return [];
+  const m = c.match(/^(.+?)\s*[-–]\s+/) || c.match(/^(.+?)\s+[-–]\s*/);
+  if (!m || m[1].length > 60) return [];
+  const czesci = [];
+  for (const x of m[1].split(/,\s*/)) {
+    if (czesci.length && /^(cz\.?\s*)?[IVX]+$/.test(x)) czesci[czesci.length - 1] += ', ' + x;
+    else if (ak && x) { const z = x.charAt(0).toUpperCase() + x.slice(1); if (!nieUtwor(z)) czesci.push(z.trim()); }
+    else if (x && !nieUtwor(x)) czesci.push(x.trim());
+  }
+  return czesci;
+}
+const tytulUtworu = (u) => bezCudz(u.split(' – ').at(-1)).toLowerCase();
+const tenSam = (a, b) => {
+  const x = tytulUtworu(a), y = tytulUtworu(b);
+  return x === y || x.startsWith(y.split(/\s/)[0]) && y.startsWith(x.split(/\s/)[0]);
+};
+
+// Z tematów (od najstarszego do najnowszego) wyciąga bieżące gamy, etiudy i utwory.
+// Zwraca podpowiedzi do pól + ile lekcji z bieżącą gamą/etiudą/utworem już było.
+function kontekst(bib, tematy, poziom) {
+  const lekcje = tematy.filter(Boolean).map((t) => {
+    const cz = czesciTematu(t);
+    const gama = cz.map((c) => c.match(RE_GAMA)).find(Boolean);
+    const et = cz.map((c) => c.match(RE_ETIUDA)).find(Boolean);
+    return {
+      gama: gama ? `${gama[1]}-${gama[2].replace(/^mol$/, 'moll')}` : null,
+      nrEtiudy: et ? Number(et[1]) : null,
+      utwory: cz.flatMap(utworyZCzesci),
+    };
+  });
+  const ileOstatnio = (klucz, wart) => {
+    let n = 0;
+    for (let i = lekcje.length - 1; i >= 0; i--) {
+      const v = lekcje[i][klucz];
+      if (v == null) continue;
+      if (v === wart) n++; else break;
+    }
+    return n;
+  };
+  const ostatnia = (k) => [...lekcje].reverse().find((l) => l[k] != null)?.[k] ?? null;
+
+  // utwory z ostatnich 6 lekcji (najnowsze najpierw), scalone z pełniejszą nazwą z historii
+  const wszystkie = lekcje.flatMap((l) => l.utwory);
+  const utwory = [];
+  for (const l of lekcje.slice(-6).reverse()) for (const u of l.utwory) {
+    if (utwory.some((x) => tenSam(x, u))) continue;
+    const pelny = wszystkie.filter((x) => tenSam(x, u)).sort((a, b) => b.length - a.length)[0];
+    utwory.push(pelny || u);
+  }
+  const wybrane = utwory.slice(0, 3);
+  const wzmianki = Object.fromEntries(wybrane.map((u) => [u, wszystkie.filter((x) => tenSam(x, u)).length]));
+
+  const gama = ostatnia('gama'), nrEt = ostatnia('nrEtiudy');
+  const juzGama = gama ? ileOstatnio('gama', gama) : 0;
+  const juzEt = nrEt ? ileOstatnio('nrEtiudy', nrEt) : 0;
+  const { gama: coG, etiuda: coE } = bib.gamy.co;
+  return {
+    gamy: [...(gama && juzGama < coG ? [gama] : []), nastepnaGama(bib, poziom, gama)],
+    etiudy: [...(nrEt && juzEt < coE ? [`Etiuda nr ${nrEt}`] : []), ...(nrEt ? [`Etiuda nr ${nrEt + 1}`] : [])],
+    utwory: wybrane,
+    juz: { gama: gama && juzGama < coG ? juzGama : 0, etiuda: nrEt && juzEt < coE ? juzEt : 0, utwory: wzmianki },
+  };
+}
+
+// Lista do wyboru w panelu: tematy wspólne + praca nad utworem + technika, dopasowane do poziomu.
+function propozycje(bib, instrument, poziom) {
+  return [
+    ...bib.wspolne.filter((x) => pasuje(x, poziom)).map((x) => ({ grupa: 'Organizacyjne i występy', temat: x.t, kiedy: x.kiedy })),
+    ...(bib.praca_nad_utworem || []).map((t) => ({ grupa: 'Praca nad utworem i estrada', temat: t + '.' })),
+    ...technika(bib, instrument, poziom).map((t) => ({ grupa: 'Technika', temat: t + '.' })),
+  ];
+}
+
+// Pole tekstowe: każda niepusta linia = jedna pozycja (temat / gama / etiuda / utwór).
+function linie(tekst) {
+  return (tekst || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+}
+
+// Odczyt dziennika Fryderyk z poziomu zalogowanej strony (ta sama domena, sesja nauczyciela).
+// TYLKO ODCZYT: wyłącznie GET; adresy zapisujące są zablokowane.
+
+const ZAKAZANE = /(logout|wyloguj|delete|usun|remove|destroy|duplicate|times-copy|copy|send|accept|new-message|\/add|set-single|set-all|\/set\b|\/lessons\/times\/)/i;
+const PRZERWA_MS = 300;
+const BRAK_TEMATU = 'Temat nie został wprowadzony.';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function pobierz(sciezka) {
+  if (ZAKAZANE.test(sciezka)) throw new Error('Zablokowany adres: ' + sciezka);
+  const r = await fetch(sciezka, { method: 'GET', credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+  if (r.url.includes('/users/login')) throw new Error('Sesja wygasła – zaloguj się ponownie.');
+  const t = await r.text();
+  await sleep(PRZERWA_MS);
+  return new DOMParser().parseFromString(t, 'text/html');
+}
+
+const tekst = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
+const poniedzialek = (d) => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dataZTs = (ts) => new Date(ts * 1000);
+const poczatekRoku = (d = new Date()) => new Date(d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1, 8, 1);
+const koniecTygodnia = (d = new Date()) => { const x = poniedzialek(d); x.setDate(x.getDate() + 6); x.setHours(23, 59, 59); return x; };
+
+// Uczniowie (pozycje planu) z planu: poprzedni, bieżący i następny tydzień.
+async function pozycjePlanu(postep = () => {}) {
+  const pozycje = new Map();
+  const pn = poniedzialek(new Date());
+  for (const przes of [-7, 0, 7]) {
+    const d = new Date(pn); d.setDate(d.getDate() + przes);
+    postep(`Plan tygodnia ${iso(d)}…`);
+    const doc = await pobierz(`/plans/mine/${iso(d)}`);
+    for (const b of doc.querySelectorAll('div.block[data-url^="/lessons/details/"]')) {
+      const [, poz, lekcja] = b.dataset.url.match(/details\/(\d+)\/(\d+)/);
+      // ikon może być kilka (np. „Uzupełnij temat lekcji” przed „Lekcja indywidualna”)
+      const indywidualna = !!b.querySelector('.icon.individual, [title*="indywidualn" i]');
+      const p = pozycje.get(poz) || { poz, lekcja, indywidualna: false, skrot: tekst(b.querySelector('.text')) };
+      p.indywidualna ||= indywidualna;
+      pozycje.set(poz, p);
+    }
+  }
+  return [...pozycje.values()];
+}
+
+// Szczegóły pozycji: klasa i przedmiot, uczeń.
+async function szczegoly(poz, lekcja) {
+  const doc = await pobierz(`/lessons/details/${poz}/${lekcja}/mine`);
+  const t = tekst(doc.body);
+  const klasaPrzedmiot = tekst(doc.querySelector('.name'));
+  const [klasa, ...przedmiot] = klasaPrzedmiot.split(',');
+  return {
+    klasa: klasa.trim(),
+    przedmiot: przedmiot.join(',').trim(),
+    uczen: (t.match(/Uczeń:\s*(.+?)\s*(?:\(\d+\))?\s*(?:\.\.\.|Dzień:)/) || [])[1] || '',
+    sala: (t.match(/Sala:\s*(.+?)\s*(?:Edytuj|$)/) || [])[1] || '',
+  };
+}
+
+// Lekcje z tematami (cały rok + najbliższe w przód). Temat bywa obcięty („...”).
+async function tematy(poz) {
+  const doc = await pobierz(`/lessons/subjects/${poz}`);
+  const wynik = [];
+  for (const tr of doc.querySelectorAll('table.table tbody tr')) {
+    const td = tr.querySelector('td[data-ss]');
+    const a = tr.querySelector('a[href*="/lessons/subjects-edit/"]');
+    if (!td || !a) continue;
+    const ts = Number(td.dataset.ss);
+    const t = tekst(a);
+    wynik.push({
+      ts, data: dataZTs(ts),
+      godziny: (tekst(td).match(/\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}/) || [''])[0],
+      temat: t === BRAK_TEMATU ? '' : t,
+      obciety: t.endsWith('...'),
+      edycja: a.getAttribute('href'),
+    });
+  }
+  return wynik.sort((a, b) => a.ts - b.ts);
+}
+
+// Pełny tekst tematu (formularz edycji – tylko odczyt).
+async function pelnyTemat(edycja) {
+  const doc = await pobierz(edycja);
+  const pole = doc.querySelector('textarea[name^="subject["]');
+  return { temat: (pole?.value || pole?.textContent || '').trim(), nauczyciel: pole?.name.match(/\d+/)?.[0] || null };
+}
+
+// Frekwencja: wszystkie komórki od początku roku (stronicowanie „Poprzednie dni”).
+async function frekwencja(poz, postep = () => {}) {
+  const komorki = new Map();
+  const odRoku = poczatekRoku().getTime() / 1000;
+  let doc = await pobierz(`/lessons/attendance/${poz}`);
+  for (let strona = 0; strona < 12; strona++) {
+    let nowe = 0, najwczesniej = Infinity;
+    for (const c of doc.querySelectorAll('div[data-date][data-student_id][data-attendance_id]')) {
+      const ts = Number(c.dataset.date);
+      najwczesniej = Math.min(najwczesniej, ts);
+      const klucz = `${ts}:${c.dataset.student_id}`;
+      if (komorki.has(klucz)) continue;
+      nowe++;
+      komorki.set(klucz, {
+        ts, uczen: c.dataset.student_id, id: c.dataset.attendance_id,
+        stan: c.querySelector('[data-absence]')?.dataset.absence || '',
+        opis: (c.getAttribute('title') || '').split(',')[0],
+      });
+    }
+    const wstecz = doc.querySelector('[data-trigger="prev"][data-url]')?.dataset.url;
+    if (!nowe || !wstecz || najwczesniej <= odRoku) break;
+    postep(`Frekwencja – wcześniejsze tygodnie (${strona + 1})…`);
+    doc = await pobierz(wstecz);
+  }
+  return [...komorki.values()].sort((a, b) => a.ts - b.ts);
+}
+
+// Opis przedmiotu („Realizowane treści”).
+async function opisPrzedmiotu(poz) {
+  const doc = await pobierz(`/lessons/description/${poz}`);
+  const t = (doc.querySelector('.content') || doc.body).innerText || tekst(doc.body);
+  return t;
+}
+
+// Panel „Fryderyk – pomocnik”. Etap 1: TYLKO ODCZYT i podgląd propozycji (bez zapisu do dziennika).
+
+
+const ID = 'fryderyk-pomocnik';
+const DNI = ['nd', 'pn', 'wt', 'śr', 'cz', 'pt', 'sb'];
+const STANY = { present: 'obecny', 'explained-absence': 'nieob. uspr.', late: 'spóźnienie', absence: 'nieobecny', '': '—' };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dzien = (d) => `${DNI[d.getDay()]} ${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+const NIEOBECNOSC = /^Nieobecno/i;
+const odm = (n, [jeden, kilka, wiele]) => `${n} ${n === 1 ? jeden : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? kilka : wiele}`;
+
+const CSS = `
+:host { all: initial; }
+* { box-sizing: border-box; }
+.tlo { position: fixed; inset: 0; background: rgba(20,24,31,.45); z-index: 2147483646; }
+.okno { position: fixed; inset: 20px; z-index: 2147483647; background: #fff; border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35); display: flex; flex-direction: column; overflow: hidden;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d2430; }
+header { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #e3e7ee; background: #f6f8fb; }
+header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+header .info { color: #5b6677; font-size: 13px; flex: 1; }
+.tryb { font-size: 12px; background: #fff4d6; color: #7a5600; border: 1px solid #f0d58a; border-radius: 999px; padding: 2px 10px; }
+button { font: inherit; border: 1px solid #c9d1dd; background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; color: inherit; }
+button:hover { background: #f0f3f8; }
+button.glowny { background: #2457c5; border-color: #2457c5; color: #fff; }
+button.glowny:hover { background: #1d48a6; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.tresc { flex: 1; overflow: auto; padding: 16px 18px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #edf0f4; vertical-align: top; }
+th { font-size: 12px; color: #5b6677; font-weight: 600; position: sticky; top: 0; background: #fff; z-index: 1; }
+tr.klik { cursor: pointer; } tr.klik:hover td { background: #f3f6fc; }
+.liczba { font-variant-numeric: tabular-nums; }
+.zero { color: #9aa4b2; }
+.braki { color: #b3261e; font-weight: 600; }
+.szary { color: #7b8594; font-size: 12px; }
+.pola { display: grid; grid-template-columns: repeat(3, 1fr) 1.2fr; gap: 12px; margin-bottom: 14px; }
+.pola label, .ustaw label { display: block; font-size: 12px; color: #5b6677; margin-bottom: 4px; font-weight: 600; }
+textarea, input, select { font: inherit; border: 1px solid #c9d1dd; border-radius: 6px; padding: 6px 8px; width: 100%; color: inherit; background: #fff; }
+textarea { resize: vertical; min-height: 76px; }
+.ustaw { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; }
+.ustaw > div { min-width: 120px; }
+.ustaw input[type=number] { width: 70px; }
+td textarea.temat { min-height: 0; font-size: 13px; line-height: 1.5; }
+.znacznik { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #eef2f8; color: #3b4a60; white-space: nowrap; }
+.znacznik.przod { background: #e6f4ea; color: #1e6b34; }
+.znacznik.brak { background: #fde8e7; color: #8f1d16; }
+.dodatki { margin-bottom: 14px; border: 1px solid #e3e7ee; border-radius: 8px; padding: 8px 12px; background: #fbfcfe; }
+.dodatki summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #3b4a60; }
+.dodatki .grupa { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { border-radius: 999px; padding: 3px 11px; font-size: 12.5px; background: #fff; border: 1px solid #c9d1dd; text-align: left; }
+.chip.wl { background: #1f8a4c; border-color: #1f8a4c; color: #fff; }
+.chip.wl:hover { background: #1a7541; }
+td.dod { width: 22%; } td.dod .chip { margin: 0 4px 4px 0; display: inline-block; }
+button.maly { font-size: 11.5px; padding: 2px 8px; margin-left: 6px; }
+td.frek { white-space: nowrap; }
+.fr { min-width: 34px; padding: 4px 8px; margin-right: 4px; font-weight: 600; font-size: 12.5px; border-radius: 6px; }
+button.fr { color: #5b6677; }
+button.fr.ob.wl { background: #1f8a4c; border-color: #1f8a4c; color: #fff; }
+button.fr.nb.wl { background: #c62828; border-color: #c62828; color: #fff; }
+button.fr.u.wl { background: #e8a33d; border-color: #e8a33d; color: #fff; }
+span.fr.jest { display: inline-block; border: 1px solid; }
+span.fr.jest.ob { color: #1f8a4c; border-color: #9fd3b3; background: #eef8f1; }
+span.fr.jest.nb { color: #a5481a; border-color: #f0c39c; background: #fdf3ea; }
+textarea.temat.recznie { border-color: #e8a33d; }
+.stopka { border-top: 1px solid #e3e7ee; padding: 10px 18px; display: flex; gap: 10px; align-items: center; background: #f6f8fb; }
+.stopka .info { flex: 1; color: #5b6677; font-size: 13px; }
+.ladowanie { padding: 40px; text-align: center; color: #5b6677; }
+.blad { background: #fde8e7; color: #8f1d16; padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; }
+`;
+
+function start(bib) {
+  const istn = document.getElementById(ID);
+  if (istn) { istn.remove(); return; } // drugie kliknięcie zakładki zamyka panel
+  const host = document.createElement('div');
+  host.id = ID;
+  document.body.appendChild(host);
+  const root = host.attachShadow({ mode: 'open' });
+  root.innerHTML = `<style>${CSS}</style><div class="tlo"></div><div class="okno">
+    <header><h1>Fryderyk – pomocnik</h1><span class="info"></span><span class="tryb">tylko podgląd – nic nie zapisuje</span>
+    <button data-a="zamknij">Zamknij</button></header>
+    <div class="tresc"></div><div class="stopka" hidden></div></div>`;
+  const $ = (s) => root.querySelector(s);
+  const tresc = $('.tresc'), stopka = $('.stopka'), info = $('header .info');
+  root.addEventListener('click', (e) => { if (e.target.dataset.a === 'zamknij' || e.target.classList.contains('tlo')) host.remove(); });
+
+  const stan = { uczniowie: [] };
+  const postep = (t) => { tresc.innerHTML = `<div class="ladowanie">${esc(t)}</div>`; };
+  const blad = (e) => { tresc.innerHTML = `<div class="blad">${esc(e.message || e)}</div>`; console.error(e); };
+
+  async function wczytajUczniow() {
+    postep('Wczytuję plan zajęć…');
+    const poz = (await pozycjePlanu(postep)).filter((p) => p.indywidualna);
+    for (const [i, p] of poz.entries()) {
+      postep(`Wczytuję uczniów (${i + 1}/${poz.length})…`);
+      Object.assign(p, await szczegoly(p.poz, p.lekcja));
+      p.lekcje = await tematy(p.poz);
+      p.instrument = wykryjInstrument(bib, p.przedmiot);
+      p.wykryta = wykryjKlase(bib, p.klasa) || {};
+      const teraz = Date.now() / 1000;
+      p.brakiTematu = p.lekcje.filter((l) => l.ts < teraz && !l.temat).length;
+      p.ostatni = [...p.lekcje].reverse().find((l) => l.ts < teraz && l.temat && !NIEOBECNOSC.test(l.temat));
+    }
+    stan.uczniowie = poz.sort((a, b) => a.uczen.localeCompare(b.uczen, 'pl'));
+    widokUczniow();
+  }
+
+  function widokUczniow() {
+    info.textContent = `${odm(stan.uczniowie.length, ["uczeń", "uczniów", "uczniów"])} (lekcje indywidualne)`;
+    stopka.hidden = true;
+    tresc.innerHTML = `<table><thead><tr><th>Uczeń</th><th>Klasa</th><th>Instrument</th>
+      <th class="liczba">Lekcje bez tematu</th><th>Ostatni temat</th></tr></thead><tbody>
+      ${stan.uczniowie.map((p, i) => `<tr class="klik" data-i="${i}">
+        <td><b>${esc(p.uczen)}</b></td><td>${esc(p.klasa)}</td>
+        <td>${esc(p.instrument || '?')} <span class="szary">${esc(p.przedmiot)}</span></td>
+        <td class="liczba ${p.brakiTematu ? 'braki' : 'zero'}">${p.brakiTematu}</td>
+        <td class="szary">${p.ostatni ? esc(dzien(p.ostatni.data)) + ' – ' + esc(p.ostatni.temat.slice(0, 90)) : ''}</td></tr>`).join('')}
+      </tbody></table>`;
+    tresc.querySelectorAll('tr.klik').forEach((tr) => tr.addEventListener('click', () => widokUcznia(stan.uczniowie[tr.dataset.i])));
+  }
+
+  async function widokUcznia(p) {
+    try {
+      if (!p.frekwencja) {
+        postep(`${p.uczen}: wczytuję frekwencję…`);
+        p.frekwencja = await frekwencja(p.poz, postep);
+        // pełne teksty ostatnich tematów (do odczytu gam, etiud i utworów)
+        const zTematem = p.lekcje.filter((l) => l.temat && !NIEOBECNOSC.test(l.temat) && l.ts < Date.now() / 1000).slice(-6);
+        for (const l of zTematem) if (l.obciety) {
+          postep(`${p.uczen}: czytam pełne tematy…`);
+          l.temat = (await pelnyTemat(l.edycja)).temat || l.temat;
+          l.obciety = false;
+        }
+      }
+    } catch (e) { return blad(e); }
+    const fr = new Map(p.frekwencja.map((c) => [c.ts, c]));
+    const teraz = Date.now() / 1000;
+    const pierwszaLuka = p.lekcje.find((l) => l.ts < teraz && (!l.temat || !fr.get(l.ts)?.stan) && l.ts >= poczatekRoku().getTime() / 1000);
+    const historia = p.lekcje.filter((l) => l.temat && !NIEOBECNOSC.test(l.temat) && l.ts < (pierwszaLuka?.ts ?? teraz)).map((l) => l.temat);
+    const poziom0 = p.wykryta.poziom || 6;
+    const ctx = kontekst(bib, historia, poziom0);
+    const od = pierwszaLuka ? pierwszaLuka.data : new Date();
+    const doo = koniecTygodnia();
+    // pole „Gamy” od razu pokazuje wszystkie gamy, które zostaną użyte w domyślnym zakresie
+    const nBrak = p.lekcje.filter((l) => l.ts >= od.getTime() / 1000 - 3600 && l.ts <= doo.getTime() / 1000 && !l.temat).length;
+    const ileGam = Math.ceil((nBrak + ctx.juz.gama) / bib.gamy.co.gama);
+    while (bib.rodziny[bib.instrumenty[p.instrument]?.rodzina]?.gamy !== false && ctx.gamy.length < ileGam) ctx.gamy.push(nastepnaGama(bib, poziom0, ctx.gamy.at(-1)));
+
+    info.innerHTML = `<b>${esc(p.uczen)}</b> · ${esc(p.klasa)} · ${esc(p.przedmiot)}`;
+    // dodatkowe zagadnienia (uniwersalne) – do zaznaczenia u góry
+    const dodatki = [
+      ...(bib.praca_nad_utworem || []).map((t) => ({ grupa: 'Praca nad utworem', t })),
+      ...bib.wspolne.filter((x) => poziom0 >= x.od && poziom0 <= x.do).map((x) => ({ grupa: 'Organizacyjne i występy', t: x.t.replace(/\.$/, '') })),
+    ];
+    const grupy = [...new Set(dodatki.map((d) => d.grupa))];
+    tresc.innerHTML = `
+      <div class="ustaw">
+        <div><button data-a="wstecz">← Uczniowie</button></div>
+        <div class="szary">Lekcje od ${esc(dzien(od))} do ${esc(dzien(doo))} · ${esc(p.instrument || 'instrument nierozpoznany')}</div>
+        <div><label>Lekcji na gamę</label><input type="number" min="1" max="10" name="coGama" value="${bib.gamy.co.gama}"></div>
+        <div><label>Lekcji na etiudę</label><input type="number" min="1" max="10" name="coEtiuda" value="${bib.gamy.co.etiuda}"></div>
+      </div>
+      <div class="pola">
+        <div><label>Gamy (po kolei)</label><textarea name="gamy">${esc(ctx.gamy.join('\n'))}</textarea></div>
+        <div><label>Etiudy (po kolei)</label><textarea name="etiudy">${esc(ctx.etiudy.join('\n'))}</textarea></div>
+        <div><label>Utwory (na zmianę)</label><textarea name="utwory">${esc(ctx.utwory.join('\n'))}</textarea></div>
+        <div><label>…albo wklej własne tematy (1 linia = 1 lekcja)</label><textarea name="wklejone" placeholder="Zastępują propozycje po kolei"></textarea></div>
+      </div>
+      <details class="dodatki" open><summary>Dodatkowe zagadnienia – kliknij, aby dodać do lekcji (rozkładają się po kolei)</summary>
+        ${grupy.map((g) => `<div class="grupa"><span class="szary">${esc(g)}:</span>
+          ${dodatki.map((d, i) => d.grupa === g ? `<button class="chip" data-dodatek="${i}">${esc(d.t)}</button>` : '').join('')}</div>`).join('')}
+      </details>
+      <div class="lista"></div>`;
+    const pole = (n) => tresc.querySelector(`[name="${n}"]`);
+    tresc.querySelector('[data-a="wstecz"]').addEventListener('click', widokUczniow);
+
+    // stan wyborów nauczyciela
+    const wybraneDodatki = [];          // kolejność kliknięcia
+    const dodatkiLekcji = new Map();    // ts → Set(indeksy) – ręczne zmiany w wierszu
+    const obecnosc = new Map();         // ts → 'ob' | 'nb' | 'u'
+    const reczne = new Map();           // ts → tekst wpisany ręcznie w polu tematu
+    const NIEOB_TEMAT = { nb: 'Nieobecność nieusprawiedliwiona.', u: 'Nieobecność usprawiedliwiona.' };
+
+    const przelicz = () => {
+      const odTs = od.getTime() / 1000 - 3600, doTs = doo.getTime() / 1000;
+      const doUzup = p.lekcje.filter((l) => l.ts >= odTs && l.ts <= doTs && (!l.temat || !fr.get(l.ts)?.stan));
+      const nieobecna = (l) => ['nb', 'u'].includes(obecnosc.get(l.ts)) || /absence/.test(fr.get(l.ts)?.stan || '');
+      const naTemat = doUzup.filter((l) => !l.temat && !nieobecna(l));
+      const gamaZmieniona = pole('gamy').value.trim() !== ctx.gamy.join('\n');
+      const etZmieniona = pole('etiudy').value.trim() !== ctx.etiudy.join('\n');
+      const plan = planLekcji(bib, {
+        instrument: p.instrument, poziom: poziom0, liczba: naTemat.length,
+        gamy: linie(pole('gamy').value), etiudy: linie(pole('etiudy').value), utwory: linie(pole('utwory').value),
+        co: { gama: Number(pole('coGama').value) || 3, etiuda: Number(pole('coEtiuda').value) || 4 },
+        juz: { gama: gamaZmieniona ? 0 : ctx.juz.gama, etiuda: etZmieniona ? 0 : ctx.juz.etiuda, utwory: ctx.juz.utwory },
+      });
+      const wklejone = linie(pole('wklejone').value);
+      const wiersze = doUzup.map((l) => {
+        const c = fr.get(l.ts);
+        const w = { l, c, przod: l.ts > teraz, brakFr: !c?.stan, ob: obecnosc.get(l.ts) || 'ob' };
+        if (!l.temat) {
+          const k = naTemat.indexOf(l);
+          // dodatki: ręczny wybór w wierszu albo kolejny z zaznaczonych (po jednym na lekcję)
+          w.dodatki = dodatkiLekcji.get(l.ts) || new Set(k >= 0 && wybraneDodatki.length ? [wybraneDodatki[k % wybraneDodatki.length]] : []);
+          const nieob = NIEOB_TEMAT[w.brakFr ? w.ob : ''] || (/explained/.test(c?.stan || '') ? NIEOB_TEMAT.u : /absence/.test(c?.stan || '') ? NIEOB_TEMAT.nb : '');
+          const auto = nieob || [wklejone[k] ?? plan[k]?.wiersze ?? '', ...[...w.dodatki].map((i) => dodatki[i].t + '.')].filter(Boolean).join('\n');
+          w.prop = reczne.get(l.ts) ?? auto;
+          w.recznie = reczne.has(l.ts);
+        }
+        return w;
+      });
+      const przyciskFr = (w) => !w.brakFr
+        ? `<span class="fr jest ${w.c.stan === 'present' ? 'ob' : 'nb'}">${esc(STANY[w.c.stan] ?? w.c.opis)}</span><br><span class="szary">w dzienniku</span>`
+        : ['ob', 'nb', 'u'].map((x) => `<button class="fr ${x} ${w.ob === x ? 'wl' : ''}" data-fr="${x}" data-ts="${w.l.ts}" title="${{ ob: 'obecny', nb: 'nieobecny', u: 'nieobecność usprawiedliwiona' }[x]}">${{ ob: 'ob', nb: 'nb', u: 'u' }[x]}</button>`).join('');
+      tresc.querySelector('.lista').innerHTML = wiersze.length ? `<table><thead><tr><th>Lekcja</th>
+        <th>Frekwencja ${wiersze.some((w) => w.brakFr) ? '<button class="maly" data-a="wszyscy">wszyscy ob</button>' : ''}</th>
+        <th style="width:52%">Temat</th><th>Dodatkowe</th></tr></thead><tbody>
+        ${wiersze.map((w) => `<tr>
+          <td><b>${esc(dzien(w.l.data))}</b><br><span class="szary">${esc(w.l.godziny)}</span><br>
+            ${w.przod ? '<span class="znacznik przod">do przodu</span>' : '<span class="znacznik brak">zaległa</span>'}</td>
+          <td class="frek">${przyciskFr(w)}</td>
+          <td>${w.l.temat ? `<span class="szary">wpisany:</span> ${esc(w.l.temat)}`
+            : `<textarea class="temat ${w.recznie ? 'recznie' : ''}" data-ts="${w.l.ts}" rows="${Math.max(2, w.prop.split('\n').length)}">${esc(w.prop)}</textarea>
+               ${w.recznie ? `<button class="maly" data-a="przywroc" data-ts="${w.l.ts}">przywróć propozycję</button>` : ''}`}</td>
+          <td class="dod">${w.l.temat ? '' : wybraneDodatki.map((i) => `<button class="chip maly ${w.dodatki.has(i) ? 'wl' : ''}" data-ts="${w.l.ts}" data-wiersz-dodatek="${i}">${esc(dodatki[i].t)}</button>`).join('')}</td>
+        </tr>`).join('')}</tbody></table>` : '<div class="ladowanie">W tym zakresie dat nie ma braków.</div>';
+      const nTem = wiersze.filter((w) => !w.l.temat).length, nFr = wiersze.filter((w) => w.brakFr).length;
+      stopka.hidden = false;
+      stopka.innerHTML = `<span class="info">Do uzupełnienia: <b>${odm(nTem, ['temat', 'tematy', 'tematów'])}</b>, <b>${odm(nFr, ['frekwencja', 'frekwencje', 'frekwencji'])}</b>. Zapis do dziennika dojdzie w kolejnym kroku.</span>
+        <button data-a="kopiuj">Kopiuj tematy</button><button class="glowny" disabled>Zapisz (wkrótce)</button>`;
+      stopka.querySelector('[data-a="kopiuj"]').onclick = () =>
+        navigator.clipboard.writeText([...tresc.querySelectorAll('textarea.temat')].map((x) => x.value.trim()).join('\n\n'));
+    };
+
+    tresc.querySelectorAll('.ustaw input, .pola textarea').forEach((x) => x.addEventListener('input', przelicz));
+    tresc.addEventListener('input', (e) => {
+      if (e.target.matches('textarea.temat')) reczne.set(Number(e.target.dataset.ts), e.target.value); // bez przeliczania – nie gubi kursora
+    });
+    tresc.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const ts = Number(b.dataset.ts);
+      if (b.dataset.dodatek != null) {
+        const i = Number(b.dataset.dodatek), j = wybraneDodatki.indexOf(i);
+        if (j >= 0) wybraneDodatki.splice(j, 1); else wybraneDodatki.push(i);
+        b.classList.toggle('wl', j < 0);
+        dodatkiLekcji.clear();
+      } else if (b.dataset.wierszDodatek != null) {
+        const i = Number(b.dataset.wierszDodatek);
+        const akt = new Set([...tresc.querySelectorAll(`[data-wiersz-dodatek][data-ts="${ts}"].wl`)].map((x) => Number(x.dataset.wierszDodatek)));
+        akt.has(i) ? akt.delete(i) : akt.add(i);
+        dodatkiLekcji.set(ts, akt);
+        reczne.delete(ts);
+      } else if (b.dataset.fr) {
+        obecnosc.set(ts, b.dataset.fr);
+        reczne.delete(ts);
+      } else if (b.dataset.a === 'wszyscy') {
+        obecnosc.clear();
+      } else if (b.dataset.a === 'przywroc') {
+        reczne.delete(ts);
+      } else return;
+      przelicz();
+    });
+    przelicz();
+  }
+
+  wczytajUczniow().catch(blad);
+}
+
+if (!/\.fryderyk\.edu\.pl$/.test(location.hostname)) { alert('Otwórz najpierw dziennik Fryderyk i zaloguj się.'); return; }
+start(BIB);
+})();
